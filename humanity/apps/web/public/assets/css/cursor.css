@@ -1,0 +1,46 @@
+/* ================================================================
+   CURSOR.CSS — Custom cursor
+   ================================================================ */
+
+/* Hide default cursor on desktop */
+@media (pointer: fine) {
+  body { cursor: none; }
+
+  a, button, [role="button"],
+  input, select, textarea, label { cursor: none; }
+}
+
+/* Custom cursor element */
+.cursor {
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition:
+    transform 80ms linear,
+    width 200ms ease,
+    height 200ms ease,
+    background-color 200ms ease;
+  will-change: transform;
+}
+
+/* Expand on hover over interactive elements */
+body:has(a:hover) .cursor,
+body:has(button:hover) .cursor {
+  width: 30px;
+  height: 30px;
+  background-color: transparent;
+  border: 2px solid var(--color-primary);
+  mix-blend-mode: difference;
+}
+
+/* Hide on mobile (no pointer: fine) */
+@media (pointer: coarse) {
+  .cursor { display: none; }
+}

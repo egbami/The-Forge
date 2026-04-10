@@ -1,0 +1,147 @@
+/* ================================================================
+   CARDS.CSS — Reference cards & horizontal scroll tracks
+   ================================================================ */
+
+/* ════════════════════════════════════════
+   HORIZONTAL SCROLL SECTION
+   ════════════════════════════════════════ */
+.refs-scroll {
+  overflow: hidden;
+}
+
+.refs-scroll__track {
+  display: flex;
+  gap: var(--space-4);
+  width: max-content;
+  padding-left: 4.1666vw;
+  padding-right: 4.1666vw;
+
+  /* Scroll animation via CSS (fallback; JS adds scroll-linked) */
+  will-change: transform;
+}
+
+/* Forward scroll (left → right on scroll down) */
+.refs-scroll--forward .refs-scroll__track {
+  margin-left: -36vw; /* start offset matches original site */
+}
+
+/* Reverse scroll (right → left on scroll down) */
+.refs-scroll--reverse .refs-scroll__track {
+  position: relative;
+  left: -40vw;
+  margin-left: -36vw;
+}
+
+/* Snap on mobile */
+@media (max-width: 640px) {
+  .refs-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+  }
+
+  .refs-scroll__track {
+    padding-right: 4.1666vw;
+  }
+}
+
+
+/* ════════════════════════════════════════
+   REFERENCE CARD
+   ════════════════════════════════════════ */
+.ref-card {
+  position: relative;
+  display: block;
+  width: 72vw;
+  height: 72vw;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  text-decoration: none;
+}
+
+@media (min-width: 768px) {
+  .ref-card {
+    width: 36vw;
+    height: 36vw;
+  }
+}
+
+.ref-card > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms ease-in-out;
+}
+
+.ref-card:hover > img {
+  transform: scale(1.1);
+}
+
+/* Overlay */
+.ref-card__overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+@media (max-width: 1024px) {
+  /* Always visible on mobile/tablet */
+  .ref-card__overlay { opacity: 1; }
+}
+
+.ref-card:hover .ref-card__overlay {
+  opacity: 1;
+}
+
+.ref-card__overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-overlay);
+}
+
+.ref-card__overlay > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Content at bottom of overlay */
+.ref-card__client,
+.ref-card__title {
+  color: #fff;
+}
+
+.ref-card__client {
+  position: absolute;
+  bottom: 100px;
+  left: var(--space-7, 1.75rem);
+  right: var(--space-7, 1.75rem);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-light);
+  margin-bottom: var(--space-1);
+}
+
+.ref-card__title {
+  position: absolute;
+  bottom: 55px;
+  left: var(--space-7, 1.75rem);
+  right: var(--space-7, 1.75rem);
+  font-size: var(--text-base);
+  font-weight: var(--fw-bold);
+  line-height: var(--leading-snug);
+  margin-bottom: var(--space-2);
+}
+
+.ref-card__tags {
+  position: absolute;
+  bottom: var(--space-7, 1.75rem);
+  left: var(--space-7, 1.75rem);
+  right: var(--space-7, 1.75rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

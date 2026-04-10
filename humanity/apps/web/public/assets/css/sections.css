@@ -1,0 +1,163 @@
+/* ================================================================
+   SECTIONS.CSS — Partners, Popup
+   ================================================================ */
+
+/* ════════════════════════════════════════
+   PARTNERS SECTION
+   ════════════════════════════════════════ */
+.partners-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+  width: var(--container-mobile);
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .partners-section {
+    width: var(--container-max);
+  }
+}
+
+.partners-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-14);
+  align-items: center;
+  justify-content: center;
+}
+
+.partner-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: opacity var(--transition-base);
+}
+
+.partner-logo:hover { opacity: 0.6; }
+
+.partner-logo img {
+  max-height: 76px;
+  max-width: 86px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Invert logos in dark mode */
+.dark .partner-logo img {
+  filter: invert(1);
+}
+
+
+/* ════════════════════════════════════════
+   POPUP
+   ════════════════════════════════════════ */
+.popup-overlay {
+  position: fixed;
+  z-index: calc(var(--z-popup) - 1);
+  inset: 0;
+  background-color: var(--color-overlay);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-base);
+}
+
+.popup-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.popup {
+  position: fixed;
+  z-index: var(--z-popup);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(90vw, 1000px);
+  max-height: 90vh;
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-12) var(--space-12);
+  overflow-y: auto;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-base);
+}
+
+.popup.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.popup__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.popup__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  color: var(--color-primary);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.popup__close:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.popup__title {
+  font-size: clamp(var(--text-2xl), 4vw, var(--text-4xl));
+  font-weight: var(--fw-bold);
+  line-height: var(--leading-tight);
+  color: var(--color-primary);
+  padding-right: var(--space-8);
+}
+
+.popup__body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+@media (min-width: 768px) {
+  .popup__body {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.popup__col h2,
+.popup__col h3 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-3);
+}
+
+.popup__col p + p { margin-top: var(--space-3); }
+
+.popup__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (max-width: 640px) {
+  .popup {
+    padding: var(--space-8) var(--space-6);
+  }
+}

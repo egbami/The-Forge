@@ -1,0 +1,55 @@
+/* ================================================================
+   ANIMATIONS.CSS — Global keyframes & scroll-triggered animations
+   ================================================================ */
+
+/* ── Letter reveal (animated headline) ── */
+@keyframes letterReveal {
+  from { opacity: 0; transform: translateY(1em); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Fade in up ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(2rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Fade in ── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Pulse (for contact button) ── */
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(var(--color-primary-rgb), 0.4); }
+  70%  { box-shadow: 0 0 0 8px rgba(var(--color-primary-rgb), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--color-primary-rgb), 0); }
+}
+
+/* ── Scroll-reveal utility ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Shake animation (contact CTA) ── */
+@keyframes shake {
+  0%   { transform: translateX(0); }
+  20%  { transform: translateX(-4px); }
+  40%  { transform: translateX(4px); }
+  60%  { transform: translateX(-3px); }
+  80%  { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+.auto-shake {
+  animation: shake 2.5s ease infinite;
+  animation-delay: 3s;
+}

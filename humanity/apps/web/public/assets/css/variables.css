@@ -1,0 +1,96 @@
+/* ================================================================
+   VARIABLES.CSS — Design Tokens & Custom Properties
+   LATELIER Agence Web
+   ================================================================ */
+
+:root {
+  /* ── Colors ── */
+  --color-primary:       #191919;
+  --color-primary-rgb:   25, 25, 25;
+  --color-white:         #fafafa;
+  --color-white-rgb:     250, 250, 250;
+  --color-gray-border:   #d1d1d1;
+  --color-gray-text:     #6b6b6b;
+  --color-overlay:       rgba(25, 25, 25, 0.40);
+
+  /* Accent palette (from SVG shapes on the site) */
+  --color-accent-purple: #DBA0F5;
+  --color-accent-yellow: #FED27A;
+  --color-accent-blue:   #8DB3ED;
+  --color-accent-pink:   #EEA6B2;
+
+  /* ── Typography ── */
+  --font-primary:  'Syne', 'Inter', sans-serif;
+  --font-body:     'Syne', sans-serif;
+
+  --text-xs:   0.75rem;    /* 12px */
+  --text-sm:   0.875rem;   /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg:   1.25rem;    /* 20px */
+  --text-xl:   1.5rem;     /* 24px */
+  --text-2xl:  1.875rem;   /* 30px */
+  --text-3xl:  2.25rem;    /* 36px */
+  --text-4xl:  3rem;       /* 48px */
+
+  --fw-light:   300;
+  --fw-regular: 400;
+  --fw-bold:    700;
+
+  --leading-tight:  1.1;
+  --leading-snug:   1.3;
+  --leading-normal: 1.6;
+
+  /* ── Spacing ── */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* ── Borders & Radius ── */
+  --border-width:  1px;
+  --border-color:  var(--color-gray-border);
+  --radius-sm:     4px;
+  --radius-md:     6px;
+  --radius-lg:     8px;
+
+  /* ── Shadows ── */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.12);
+  --shadow-lg:  0 8px 32px rgba(0,0,0,0.16);
+
+  /* ── Transitions ── */
+  --transition-fast:   150ms ease-in-out;
+  --transition-base:   300ms ease-in-out;
+  --transition-slow:   600ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slide:  300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── Layout ── */
+  --container-max:    75%;           /* matches md:w-3/4 */
+  --container-mobile: 91.666%;      /* matches w-11/12 */
+  --header-height:    72px;
+  --sidebar-width:    452px;
+  --z-header:         20;
+  --z-floating:       20;
+  --z-overlay:        30;
+  --z-menu:           40;
+  --z-contact:        40;
+  --z-popup:          40;
+}
+
+/* ── Dark Mode Tokens ── */
+.dark {
+  --color-primary:     #fafafa;
+  --color-white:       #191919;
+  --color-gray-border: #3a3a3a;
+  --color-gray-text:   #a0a0a0;
+  --color-overlay:     rgba(250, 250, 250, 0.40);
+}

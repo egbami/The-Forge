@@ -1,0 +1,131 @@
+/* ================================================================
+   HEADER.CSS
+   ================================================================ */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background-color: transparent;
+}
+
+.header-inner {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+/* ── Logo ── */
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-1);
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  transition: box-shadow var(--transition-base);
+  text-decoration: none;
+}
+
+.logo:hover {
+  box-shadow: var(--shadow-md);
+  opacity: 1;
+}
+
+/* ── Header nav ── */
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* Icon buttons in header */
+.nav-icon-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 33px;
+  padding: var(--space-1);
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-base), box-shadow var(--transition-base);
+  text-decoration: none;
+}
+
+.nav-icon-link:hover {
+  background-color: var(--color-primary);
+  opacity: 1;
+}
+
+.nav-icon-link:hover img {
+  filter: invert(1);
+}
+
+/* Tooltip */
+.nav-tooltip {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(100%);
+  padding: var(--space-1) var(--space-2);
+  font-family: var(--font-primary);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-light);
+  white-space: nowrap;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-radius: var(--radius-md);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  z-index: 1;
+}
+
+.nav-icon-link:hover .nav-tooltip {
+  opacity: 1;
+}
+
+/* Hamburger button */
+.open-mega-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 33px;
+  padding: var(--space-1);
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--color-primary);
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.open-mega-menu:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .site-header {
+    padding: var(--space-3);
+  }
+
+  .nav-icon-link,
+  .open-mega-menu {
+    width: 43px;
+    height: 43px;
+  }
+
+  .nav-tooltip {
+    display: none;
+  }
+}
